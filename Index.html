@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>작품 갤러리 — 제1회 가족 AI 경연대회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1B4B; --blue:#1D4ED8; --blue2:#2563EB; --sky:#38BDF8;
+  --mint:#10B981; --coral:#EF4444; --orange:#F97316; --yellow:#F59E0B;
+  --purple:#7C3AED; --bg:#F4F6FB; --white:#FFFFFF;
+  --gray1:#F8FAFC; --gray2:#E2E8F0; --gray3:#94A3B8; --text:#1E293B; --muted:#64748B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy);padding:10px 32px;display:flex;align-items:center;justify-content:space-between;}
+.topbar-logo{font-family:'Noto Sans KR',sans-serif;font-size:1rem;color:white;letter-spacing:0px;font-weight:800;}
+.topbar-logo span{color:#FDE047;}
+.topbar-right{font-size:.78rem;color:rgba(255,255,255,.5);}
+
+/* ── HERO BANNER ── */
+.hero-banner{background:linear-gradient(120deg,var(--navy) 0%,#1E3A8A 60%,#1D4ED8 100%);padding:52px 40px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.hero-left{}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:.75rem;font-weight:800;letter-spacing:2px;padding:5px 14px;border-radius:4px;margin-bottom:18px;}
+.hero-eyebrow .dot{width:6px;height:6px;background:#34D399;border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-banner h1{font-family:'Noto Sans KR',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-1px;color:white;line-height:1.18;margin-bottom:14px;}
+.hero-banner h1 em{color:#FDE047;font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.72);font-size:1rem;font-weight:500;margin-bottom:24px;}
+.hero-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.btn-primary{padding:13px 28px;background:#FDE047;color:var(--navy);border:none;border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:.95rem;cursor:pointer;transition:all .2s;}
+.btn-primary:hover{background:#FDE047;box-shadow:0 4px 20px rgba(253,224,71,.4);transform:translateY(-1px);}
+.btn-outline{padding:13px 28px;background:transparent;color:white;border:2px solid rgba(255,255,255,.4);border-radius:6px;font-family:'Noto Sans KR',sans-serif;font-size:.95rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;}
+.btn-outline:hover{border-color:white;background:rgba(255,255,255,.08);}
+.hero-right{display:flex;gap:12px;flex-wrap:wrap;}
+.stat-box{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 24px;text-align:center;min-width:110px;}
+.stat-num{font-family:'Noto Sans KR',sans-serif;font-size:1.8rem;color:white;line-height:1;}
+.stat-num.yellow{color:#FDE047;}
+.stat-label{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:4px;font-weight:600;letter-spacing:.5px;}
+
+/* ── NAV STRIP ── */
+.nav-strip{background:white;border-bottom:2px solid var(--gray2);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:0;}
+.nav-tab{padding:16px 22px;font-family:'Noto Sans KR',sans-serif;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;}
+.nav-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.nav-tab:hover:not(.active){color:var(--text);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;padding:12px 0;}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);font-weight:600;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:blink 2s infinite;}
+.refresh-btn{padding:7px 16px;background:var(--blue);color:white;border:none;border-radius:5px;font-size:.75rem;font-weight:800;cursor:pointer;transition:all .2s;}
+.refresh-btn:hover{background:var(--blue2);}
+
+/* ── CITY FILTER ── */
+.filter-bar{background:white;border-bottom:1px solid var(--gray2);}
+.filter-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.filter-label{font-size:.75rem;font-weight:800;color:var(--muted);margin-right:4px;letter-spacing:.5px;}
+.city-btn{padding:7px 18px;background:var(--gray1);border:1.5px solid var(--gray2);border-radius:5px;color:var(--muted);font-family:'Noto Sans KR',sans-serif;font-size:.82rem;cursor:pointer;transition:all .2s;}
+.city-btn:hover{border-color:var(--blue);color:var(--blue);}
+.city-btn.active{background:var(--blue);border-color:var(--blue);color:white;}
+
+/* ── MAIN CONTENT ── */
+.main{max-width:1200px;margin:0 auto;padding:32px 24px 60px;}
+
+/* ── CITY SECTION ── */
+.city-section{margin-bottom:48px;}
+.city-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--gray2);}
+.city-header h2{font-family:'Noto Sans KR',sans-serif;font-size:1.15rem;color:var(--navy);font-weight:800;letter-spacing:-.3px;}
+.city-badge{font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:4px;letter-spacing:.5px;}
+.badge-seoul{background:#EFF6FF;color:#1D4ED8;}
+.badge-toronto{background:#ECFDF5;color:#065F46;}
+.badge-sanjose{background:#FFF7ED;color:#C2410C;}
+.city-line{flex:1;height:1px;background:var(--gray2);}
+
+/* ── CARD GRID ── */
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+
+/* ── TEAM CARD ── */
+.team-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);border:1px solid var(--gray2);transition:all .25s;animation:fadeUp .4s ease both;}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.12);border-color:rgba(29,78,216,.2);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* CARD TOP ACCENT */
+.card-accent{height:4px;}
+.accent-seoul{background:linear-gradient(90deg,#1D4ED8,#38BDF8);}
+.accent-toronto{background:linear-gradient(90deg,#10B981,#38BDF8);}
+.accent-sanjose{background:linear-gradient(90deg,#EF4444,#F97316);}
+
+/* SUMMARY */
+.summary-box{padding:16px 20px;background:#FAFBFF;border-bottom:1px solid var(--gray2);}
+.summary-label{font-size:.65rem;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:5px;}
+.summary-text{font-size:.84rem;color:var(--text);line-height:1.7;}
+.summary-empty{font-size:.82rem;color:var(--gray3);font-style:italic;}
+
+/* CARD BODY */
+.card-body{padding:16px 20px 12px;}
+.card-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.team-num{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans KR',sans-serif;font-size:.9rem;color:white;flex-shrink:0;}
+.num-seoul{background:linear-gradient(135deg,#1E3A8A,#2563EB);}
+.num-toronto{background:linear-gradient(135deg,#065F46,#10B981);}
+.num-sanjose{background:linear-gradient(135deg,#9F1239,#EF4444);}
+.team-name{font-family:'Noto Sans KR',sans-serif;font-size:1.02rem;color:var(--navy);line-height:1.3;font-weight:800;letter-spacing:-.3px;}
+.team-meta{font-size:.75rem;color:var(--muted);margin-top:3px;}
+.city-chip{font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:4px;margin-left:auto;flex-shrink:0;}
+.chip-seoul{background:#EFF6FF;color:#1D4ED8;}
+.chip-toronto{background:#ECFDF5;color:#065F46;}
+.chip-sanjose{background:#FFF7ED;color:#C2410C;}
+.subject-chip{display:inline-block;font-size:.72rem;font-weight:600;background:var(--gray1);border:1px solid var(--gray2);color:var(--muted);padding:3px 10px;border-radius:4px;margin-bottom:8px;}
+.done-chip{display:inline-block;font-size:.68rem;font-weight:800;background:#ECFDF5;color:#065F46;padding:2px 8px;border-radius:4px;margin-left:6px;}
+
+/* CARD FOOTER */
+.card-footer{padding:12px 20px;border-top:1px solid var(--gray2);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--gray1);}
+.link-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:5px;font-size:.78rem;font-weight:800;text-decoration:none;transition:all .2s;border:1.5px solid;cursor:pointer;background:none;}
+.link-btn.blue{border-color:var(--blue);color:var(--blue);}
+.link-btn.blue:hover{background:var(--blue);color:white;}
+.link-btn.green{border-color:var(--mint);color:var(--mint);}
+.link-btn.green:hover{background:var(--mint);color:white;}
+.link-btn.red{border-color:var(--coral);color:var(--coral);}
+.link-btn.red:hover{background:var(--coral);color:white;}
+.link-btn.gray{border-color:var(--gray2);color:var(--muted);}
+.link-btn.gray:hover{border-color:var(--muted);}
+.edit-link{margin-left:auto;font-size:.72rem;color:var(--muted);text-decoration:none;font-weight:600;}
+.edit-link:hover{color:var(--blue);}
+.no-upload{font-size:.78rem;color:var(--gray3);font-style:italic;padding:4px 0;}
+
+/* ── LOADING ── */
+.loading-box{text-align:center;padding:60px 20px;color:var(--muted);}
+.spinner{width:36px;height:36px;border:3px solid var(--gray2);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── RANKING ── */
+.rank-wrap{background:white;border-radius:10px;border:1px solid var(--gray2);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.rank-head{background:var(--navy);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;}
+.rank-head h2{font-family:'Noto Sans KR',sans-serif;font-size:1.1rem;color:white;font-weight:800;letter-spacing:-.3px;}
+.rank-head span{font-size:.75rem;color:rgba(255,255,255,.5);}
+.rank-table{width:100%;border-collapse:collapse;}
+.rank-table th{padding:12px 20px;text-align:left;font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;background:var(--gray1);border-bottom:2px solid var(--gray2);}
+.rank-table td{padding:16px 20px;font-size:.88rem;border-bottom:1px solid var(--gray2);}
+.rank-table tr:last-child td{border-bottom:none;}
+.rank-table tbody tr:hover td{background:#F8FAFF;}
+.rk{font-family:'Noto Sans KR',sans-serif;font-size:1.1rem;color:var(--muted);}
+.rk.gold{color:#F59E0B;}
+.rk.silver{color:#94A3B8;}
+.rk.bronze{color:#CD7F32;}
+.score-row{display:flex;align-items:center;gap:10px;}
+.score-bar{flex:1;height:8px;background:var(--gray2);border-radius:999px;min-width:80px;}
+.score-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .8s ease;}
+.score-val{font-family:'Noto Sans KR',sans-serif;font-size:.9rem;color:var(--navy);min-width:36px;}
+.no-votes{color:var(--gray3);font-style:italic;font-size:.8rem;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--navy);color:white;padding:14px 22px;border-radius:8px;font-size:.88rem;font-weight:800;transform:translateY(80px);transition:transform .4s cubic-bezier(.34,1.56,.64,1);z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.toast.show{transform:translateY(0);}
+.toast.ok{border-left:4px solid var(--mint);}
+.toast.err{border-left:4px solid var(--coral);}
+
+/* ── FOOTER ── */
+.page-footer{background:var(--navy);color:rgba(255,255,255,.5);text-align:center;padding:28px;font-size:.8rem;}
+.page-footer strong{color:#FDE047;}
+
+@media(max-width:700px){
+  .hero-banner{padding:36px 20px;}
+  .teams-grid{grid-template-columns:1fr;}
+  .main{padding:20px 16px 48px;}
+  .hero-right{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">가족 <span>AI 경연대회</span></div>
+  <div class="topbar-right">Sponsored by Joanna Shin · Claude · Cowork · Claude Code</div>
+</div>
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><div class="dot"></div>LIVE · 제1회 공식 행사</div>
+    <h1>작품 갤러리<br><em>Family AI Challenge</em></h1>
+    <div class="hero-sub">8팀의 AI 솔루션 — Seoul · Toronto · San Jose</div>
+    <div class="hero-cta-row">
+      <button class="btn-primary" onclick="showSection('gallery',document.querySelectorAll('.nav-tab')[0])">🖼️ 갤러리 보기</button>
+      <button class="btn-outline" onclick="showSection('ranking',document.querySelectorAll('.nav-tab')[1])">🏆 실시간 순위</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-box"><div class="stat-num yellow">8</div><div class="stat-label">참가팀</div></div>
+    <div class="stat-box"><div class="stat-num yellow">3</div><div class="stat-label">도시</div></div>
+    <div class="stat-box"><div class="stat-num yellow">$1800</div><div class="stat-label">총 상금</div></div>
+    <div class="stat-box"><div class="stat-num">5/29</div><div class="stat-label">발표일</div></div>
+  </div>
+</div>
+
+<!-- NAV STRIP -->
+<div class="nav-strip">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showSection('gallery',this)">🖼️ 작품 갤러리</button>
+    <button class="nav-tab" onclick="showSection('ranking',this)">🏆 실시간 순위</button>
+    <div class="nav-right">
+      <div class="status-pill"><div class="status-dot"></div><span id="lastUpdate">로딩 중...</span></div>
+      <button class="refresh-btn" onclick="loadAll()">🔄 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY SECTION -->
+<div id="section-gallery">
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <span class="filter-label">도시 필터</span>
+      <button class="city-btn active" onclick="filterCity('all',this)">🌐 전체 (8팀)</button>
+      <button class="city-btn" onclick="filterCity('seoul',this)">🇰🇷 서울</button>
+      <button class="city-btn" onclick="filterCity('toronto',this)">🇨🇦 토론토</button>
+      <button class="city-btn" onclick="filterCity('sanjose',this)">🇺🇸 산호세</button>
+    </div>
+  </div>
+  <div class="main">
+    <div id="gallery-content"><div class="loading-box"><div class="spinner"></div><p>데이터 불러오는 중...</p></div></div>
+  </div>
+</div>
+
+<!-- RANKING SECTION -->
+<div id="section-ranking" style="display:none">
+  <div class="main">
+    <div class="rank-wrap">
+      <div class="rank-head">
+        <h2>🏆 실시간 순위</h2>
+        <span>가산점 포함 · 자동 집계</span>
+      </div>
+      <div id="ranking-content"><div class="loading-box"><div class="spinner"></div><p>순위 집계 중...</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  🏆 제1회 가족 AI 경연대회 · Sponsored by <strong>Joanna Shin</strong> · AI Tools: Claude · Cowork · Claude Code
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzJ_nF4CzwVuJaLK3rig8WGA-tqmVcUHL8EAGbM0dhJZyIXlBv4ryvVOrogUha6uhO_/exec';
+const SHEET_EDIT_URL = 'https://docs.google.com/spreadsheets/d/1jfGkDrjS6DDPKhY6OTCTwPS6pK2vp_Kzd7On3RrjaCE/edit';
+
+let teams=[], rankings=[], currentCity='all';
+
+function jsonp(url){
+  return new Promise((resolve,reject)=>{
+    const cb='_cb_'+Math.random().toString(36).slice(2);
+    const s=document.createElement('script');
+    const t=setTimeout(()=>{cleanup();reject(new Error('Timeout'));},10000);
+    window[cb]=(d)=>{cleanup();resolve(d);};
+    function cleanup(){clearTimeout(t);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
+    s.onerror=()=>{cleanup();reject(new Error('Script error'));};
+    s.src=url+'&callback='+cb;
+    document.head.appendChild(s);
+  });
+}
+
+async function loadAll(){
+  document.getElementById('lastUpdate').textContent='데이터 로딩 중...';
+  try{
+    const [td,rd]=await Promise.all([jsonp(API_URL+'?type=teams'),jsonp(API_URL+'?type=rankings')]);
+    if(!Array.isArray(td)) throw new Error('팀 데이터 오류');
+    teams=td.map((t,i)=>({...t,city:cityKey(t.city),cityLabel:t.city,num:i+1}));
+    rankings=Array.isArray(rd)?rd:[];
+    renderGallery(); renderRanking();
+    const now=new Date();
+    document.getElementById('lastUpdate').textContent='업데이트: '+now.toLocaleTimeString('ko-KR');
+  }catch(e){
+    document.getElementById('gallery-content').innerHTML=
+      `<div class="loading-box">⚠️ 데이터 로드 실패<br><small>${e.message}</small><br><br><button class="refresh-btn" onclick="loadAll()" style="margin-top:10px">다시 시도</button></div>`;
+    toast('로드 실패 — 잠시 후 다시 시도해주세요.','err');
+  }
+}
+
+function cityKey(l){
+  if(l.includes('서울'))   return 'seoul';
+  if(l.includes('토론토')) return 'toronto';
+  if(l.includes('산호세')) return 'sanjose';
+  return 'seoul';
+}
+
+function renderGallery(){
+  const cfg=[
+    {key:'seoul',   label:'🇰🇷 서울',  badge:'badge-seoul'},
+    {key:'toronto', label:'🇨🇦 토론토', badge:'badge-toronto'},
+    {key:'sanjose', label:'🇺🇸 산호세', badge:'badge-sanjose'},
+  ];
+  let html='';
+  for(const c of cfg){
+    const ct=teams.filter(t=>t.city===c.key);
+    if(!ct.length) continue;
+    html+=`<div class="city-section" data-city="${c.key}">
+      <div class="city-header">
+        <h2>${c.label}</h2>
+        <span class="city-badge ${c.badge}">${ct.length}팀</span>
+        <div class="city-line"></div>
+      </div>
+      <div class="teams-grid">${ct.map((t,i)=>card(t,i)).join('')}</div>
+    </div>`;
+  }
+  document.getElementById('gallery-content').innerHTML=html||'<div class="loading-box">데이터 없음</div>';
+  applyFilter(currentCity);
+}
+
+function card(t,i){
+  const hl=t.link?.startsWith('http'), hv=t.video?.startsWith('http'),
+        hs=t.screenshot?.startsWith('http'), hp=t.pdf?.startsWith('http');
+  const done=t.done?.includes('완료');
+  const numCls={'seoul':'num-seoul','toronto':'num-toronto','sanjose':'num-sanjose'}[t.city];
+  const chipCls={'seoul':'chip-seoul','toronto':'chip-toronto','sanjose':'chip-sanjose'}[t.city];
+  const accentCls={'seoul':'accent-seoul','toronto':'accent-toronto','sanjose':'accent-sanjose'}[t.city];
+  const cityShort=t.cityLabel.replace(/🇰🇷 |🇨🇦 |🇺🇸 /,'');
+
+  const sumHTML=t.summary
+    ?`<div class="summary-box"><div class="summary-label">📝 작품 요약</div><div class="summary-text">${t.summary.replace(/\n/g,'<br>')}</div></div>`
+    :`<div class="summary-box"><div class="summary-label">📝 작품 요약</div><span class="summary-empty">아직 작품 요약 미입력</span></div>`;
+
+  return`<div class="team-card" style="animation-delay:${i*.06}s">
+    <div class="card-accent ${accentCls}"></div>
+    ${sumHTML}
+    <div class="card-body">
+      <div class="card-row">
+        <div class="team-num ${numCls}">${i+1}</div>
+        <div style="flex:1">
+          <div class="team-name">${t.name}${done?'<span class="done-chip">✅ 완료</span>':''}</div>
+          <div class="team-meta">👤 ${t.rep} &nbsp;·&nbsp; 👨‍👩‍👧‍👦 ${t.members}명${t.bonus?' &nbsp;·&nbsp; <span style="color:#F59E0B;font-weight:800;">⭐ 가산점</span>':''}</div>
+        </div>
+        <span class="city-chip ${chipCls}">${cityShort}</span>
+      </div>
+      ${t.subject?`<div class="subject-chip">${t.subject}</div>`:''}
+    </div>
+    <div class="card-footer">
+      ${hl?`<a class="link-btn blue" href="${t.link}" target="_blank">🔗 작품 보기</a>`:''}
+      ${hv?`<a class="link-btn green" href="${t.video}" target="_blank">▶️ 영상</a>`:''}
+      ${hs?`<a class="link-btn gray" href="${t.screenshot}" target="_blank">🖼️ 스크린샷</a>`:''}
+      ${hp?`<a class="link-btn red" href="${t.pdf}" target="_blank">📄 PDF</a>`:''}
+      ${!hl&&!hv&&!hs&&!hp?'<span class="no-upload">자료 미업로드</span>':''}
+      <a class="edit-link" href="${SHEET_EDIT_URL}" target="_blank">✏️ 수정</a>
+    </div>
+  </div>`;
+}
+
+function renderRanking(){
+  if(!rankings.length){
+    document.getElementById('ranking-content').innerHTML=
+      '<div class="loading-box" style="padding:40px"><p>아직 투표 데이터가 없습니다.<br><small style="color:var(--muted)">발표 당일 투표 후 순위가 표시됩니다.</small></p></div>';
+    return;
+  }
+  const max=Math.max(...rankings.map(r=>r.total),5);
+  const medals=['🥇','🥈','🥉'], rcs=['gold','silver','bronze'];
+  const rows=rankings.sort((a,b)=>b.total-a.total).map((r,i)=>{
+    const pct=max>0?(r.total/max*100):0;
+    const hv=parseFloat(r.votes)>0;
+    return`<tr>
+      <td><span class="rk ${i<3?rcs[i]:''}">${i<3?medals[i]:r.rank}</span></td>
+      <td><strong style="font-family:'Noto Sans KR',sans-serif;color:var(--navy)">${r.name}</strong></td>
+      <td style="color:var(--muted);font-size:.8rem">${r.city.replace(/🇰🇷 |🇨🇦 |🇺🇸 /,'')}</td>
+      <td>${r.bonus==='+0.5'?'<span style="color:#F59E0B;font-weight:800">⭐ +0.5</span>':'—'}</td>
+      <td>${hv?`<div class="score-row"><div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div><span class="score-val">${r.total.toFixed(2)}</span></div>`:'<span class="no-votes">투표 없음</span>'}</td>
+      <td style="color:var(--muted);font-size:.8rem">${r.votes}표</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('ranking-content').innerHTML=`
+    <table class="rank-table">
+      <thead><tr><th>순위</th><th>팀명</th><th>도시</th><th>가산점</th><th>점수</th><th>투표수</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function filterCity(city,btn){
+  currentCity=city;
+  document.querySelectorAll('.city-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter(city);
+}
+function applyFilter(city){
+  document.querySelectorAll('.city-section').forEach(s=>{
+    s.style.display=(city==='all'||city===s.dataset.city)?'':'none';
+  });
+}
+function showSection(name,btn){
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  if(btn.classList.contains('nav-tab')) btn.classList.add('active');
+  document.getElementById('section-gallery').style.display=name==='gallery'?'':'none';
+  document.getElementById('section-ranking').style.display=name==='ranking'?'':'none';
+}
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.className='toast '+type; el.textContent=msg;
+  el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+loadAll();
+setInterval(loadAll,60000);
+</script>
+</body>
+</html>
